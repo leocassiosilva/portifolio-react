@@ -6,16 +6,19 @@ import { Github, Linkedin, Mail, Send } from "lucide-react";
 import { DiJava } from "react-icons/di";
 import {
   SiDjango, SiJavascript, SiNodedotjs, SiPostgresql, SiPython,
-  SiHtml5, SiCss3, SiMongodb, SiMysql, SiReact, SiGit, SiDocker, SiTailwindcss
+  SiHtml5, SiCss3, SiMongodb, SiMysql, SiReact, SiGit, SiDocker, SiTailwindcss,
+  SiFastapi, SiSelenium
 } from "react-icons/si";
 import ArtigoCard from "../layout/ArtigoCard";
 import SectionDivider from "../layout/SectionDivider";
-import ExperienciaCard from "../layout/ExperienciaCard";
+import ExperienciaCarousel from "../layout/ExperienciaCarousel";
 import ProjetoCard from "../layout/ProjetoCard";
 
 const tecnologias = [
   { name: "Python", icon: <SiPython /> },
   { name: "Django", icon: <SiDjango /> },
+  { name: "FastAPI", icon: <SiFastapi /> },
+  { name: "Selenium", icon: <SiSelenium /> },
   { name: "JavaScript", icon: <SiJavascript /> },
   { name: "React", icon: <SiReact /> },
   { name: "Node.js", icon: <SiNodedotjs /> },
@@ -36,6 +39,16 @@ const projetos = [
     descricao: "Meu portfólio profissional desenvolvido com React.js e Tailwind CSS, com dark mode, animações e SEO otimizado.",
     tecnologias: ["React", "Tailwind CSS", "Framer Motion"],
     demo: "https://leocassio-silva.vercel.app/",
+  },
+  {
+    titulo: "LicitApi",
+    descricao: "API para automatizar o download e a extração de dados de certidões exigidas em processos licitatórios.",
+    tecnologias: ["Python", "Django", "Selenium"],
+  },
+  {
+    titulo: "Sistema de Gerenciamento de Orientações",
+    descricao: "Plataforma web para gestão e acompanhamento de orientações acadêmicas e projetos.",
+    tecnologias: ["Python", "Django"],
   },
   {
     titulo: "NossaVaga",
@@ -66,37 +79,45 @@ const projetos = [
 
 const experiencias = [
   {
+    empresa: "Pechinchou",
+    cargo: "Desenvolvedor Back-end (Django)",
+    periodo: "Fev 2026 – Atual",
+    atividades: [
+      "Desenvolvimento de microsserviços e endpoints com Django REST Framework",
+      "Manutenção e evolução de aplicações web com Django",
+      "Integração e consumo de serviços",
+      "Automação de testes",
+    ],
+  },
+  {
     empresa: "Novadata",
-    cargo: "Desenvolvedor Backend (Python | Django)",
+    cargo: "Desenvolvedor Back-end (Python | Django)",
     periodo: "Set 2023 – Out 2025",
     atividades: [
-      "Desenvolvimento e manutenção de aplicações web",
-      "Criação e integração de APIs RESTful",
-      "Automação e Web Scraping com Selenium WebDriver",
-      "Modelagem e consultas em PostgreSQL/SQL",
-      "Controle de versão com Git/GitHub",
-      "Participação em reuniões Scrum",
+      "Desenvolvimento de APIs RESTful com Python, Django REST Framework e FastAPI",
+      "Automação de testes e processos web com Selenium",
+      "Modelagem e otimização de consultas em PostgreSQL/SQL",
+      "Versionamento com Git/GitHub e entregas em squads Scrum",
     ],
   },
   {
     empresa: "Novadata",
-    cargo: "Estagiário Backend (Python | Django)",
+    cargo: "Estagiário Back-end (Python | Django)",
     periodo: "Jun 2022 – Set 2023",
     atividades: [
-      "Apoio no desenvolvimento de aplicações web",
-      "Implementação de APIs REST",
-      "Criação de rotinas de Web Scraping",
-      "Versionamento com Git/GitHub",
+      "Implementação de scripts de automação e extração de dados com Selenium WebDriver",
+      "Apoio no desenvolvimento e na implementação de APIs REST",
+      "Versionamento de código com Git/GitHub",
     ],
   },
   {
-    empresa: "NADIC",
-    cargo: "Desenvolvedor Full Stack Web",
-    periodo: "Nov 2020 – Jun 2022",
+    empresa: "NADIC – Núcleo de Análise de Dados e Inteligência Computacional",
+    cargo: "Bolsista Desenvolvedor de Software (Full Stack)",
+    periodo: "Nov 2020 – Mai 2022",
     atividades: [
-      "Desenvolvimento com Python/Django",
-      "Desenvolvimento de Web Scraping",
-      "Criação de API com Django Rest Framework",
+      "Construção e integração de APIs RESTful com Python e Django em projetos acadêmicos e de pesquisa",
+      "Desenvolvimento de rotinas de Web Scraping",
+      "Desenvolvimento de funcionalidades com Django REST Framework",
     ],
   },
 ];
@@ -127,13 +148,13 @@ function Home() {
               Leocassio Silva
             </h1>
             <h2 className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 mb-4">
-              Desenvolvedor Backend
+              Desenvolvedor Backend | QA &amp; Automação de Testes
             </h2>
 
             <p className="text-lg max-w-xl mb-6 text-gray-700 dark:text-gray-300">
-              Especializado em <strong>Django/Python</strong>, criando
-              aplicações modernas, APIs robustas e soluções de automação
-              eficientes.
+              Especializado em <strong>Python, Django REST Framework e FastAPI</strong>,
+              criando APIs robustas, soluções de automação com Selenium e
+              testes automatizados que garantem qualidade.
             </p>
 
             <div className="flex justify-center md:justify-start items-center space-x-4 mb-6">
@@ -238,24 +259,27 @@ function Home() {
           <h2 className="text-3xl font-bold mb-6 text-center">Sobre Mim</h2>
 
           <p className="text-lg mb-4 leading-relaxed">
-            Sou desenvolvedor com foco em <strong>Python e Django</strong>,
-            especializado na criação de APIs REST, automação de processos e
-            backends escaláveis. Também trabalho com Selenium e web scraping,
-            criando soluções eficientes e inteligentes.
+            Sou desenvolvedor backend com foco em{" "}
+            <strong>Python, Django REST Framework e FastAPI</strong>,
+            especializado na criação de APIs RESTful, integração de sistemas e
+            backends escaláveis. Também atuo com <strong>QA e automação de
+            testes</strong> e com <strong>Selenium</strong> e web scraping,
+            criando soluções eficientes e confiáveis.
           </p>
 
           <p className="text-lg mb-4 leading-relaxed">
-            Atualmente estou me aprofundando em tecnologias{" "}
-            <strong>JavaScript</strong>, como
-            <strong> Node.js, React.js e React Native</strong>, para expandir
-            minhas habilidades e complementar meu trabalho principal no backend.
+            Tenho experiência com <strong>PostgreSQL e MySQL</strong> e, para
+            complementar o trabalho no backend, estou me aprofundando em{" "}
+            <strong>JavaScript, Node.js, React.js e React Native</strong>.
           </p>
 
           <p className="text-lg leading-relaxed">
-            Sou formado em <strong>Licenciatura em Computação</strong> e também
-            em <strong> Análise e Desenvolvimento de Sistemas</strong>. Gosto de
-            desenvolver soluções completas — da lógica ao código final — buscando
-            clareza, qualidade e impacto real.
+            Sou graduado em <strong>Análise e Desenvolvimento de Sistemas</strong>{" "}
+            (IFRN), licenciado em <strong>Computação</strong> (UFERSA) e
+            pós-graduado em Docência para a Educação Profissional e Tecnológica.
+            Falo <strong>português (nativo)</strong> e <strong>inglês (básico)</strong>.
+            Gosto de desenvolver soluções completas — da lógica ao código final —
+            buscando clareza, qualidade e impacto real.
           </p>
         </motion.div>
       </section>
@@ -393,17 +417,7 @@ function Home() {
           <h2 className="text-3xl font-bold text-center mb-8">
             Experiência Profissional
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {experiencias.map((exp) => (
-              <ExperienciaCard
-                key={`${exp.empresa}-${exp.periodo}`}
-                empresa={exp.empresa}
-                cargo={exp.cargo}
-                periodo={exp.periodo}
-                atividades={exp.atividades}
-              />
-            ))}
-          </div>
+          <ExperienciaCarousel itens={experiencias} />
         </motion.div>
       </section>
 
