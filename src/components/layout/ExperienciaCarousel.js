@@ -8,6 +8,7 @@ function ExperienciaCarousel({ itens }) {
   const trilhaRef = useRef(null);
   const [podeVoltar, setPodeVoltar] = useState(false);
   const [podeAvancar, setPodeAvancar] = useState(true);
+  const [indiceAtivo, setIndiceAtivo] = useState(0);
 
   const atualizarBotoes = useCallback(() => {
     const trilha = trilhaRef.current;
@@ -15,7 +16,14 @@ function ExperienciaCarousel({ itens }) {
     const deslocamentoMaximo = trilha.scrollWidth - trilha.clientWidth;
     setPodeVoltar(trilha.scrollLeft > 4);
     setPodeAvancar(trilha.scrollLeft < deslocamentoMaximo - 4);
-  }, []);
+
+    const card = trilha.querySelector("[data-card]");
+    if (!card) return;
+    const passo = card.offsetWidth + ESPACO_ENTRE_CARDS;
+    const noFim = deslocamentoMaximo - trilha.scrollLeft <= 4;
+    const indice = noFim ? itens.length - 1 : Math.round(trilha.scrollLeft / passo);
+    setIndiceAtivo(Math.min(indice, itens.length - 1));
+  }, [itens.length]);
 
   useEffect(() => {
     atualizarBotoes();
@@ -31,6 +39,14 @@ function ExperienciaCarousel({ itens }) {
     trilha.scrollBy({ left: direcao * passo, behavior: "smooth" });
   }
 
+  function irPara(indice) {
+    const trilha = trilhaRef.current;
+    const card = trilha?.querySelector("[data-card]");
+    if (!trilha || !card) return;
+    const passo = card.offsetWidth + ESPACO_ENTRE_CARDS;
+    trilha.scrollTo({ left: indice * passo, behavior: "smooth" });
+  }
+
   return (
     <div className="relative">
       <div
@@ -43,7 +59,7 @@ function ExperienciaCarousel({ itens }) {
           <div
             key={`${exp.empresa}-${exp.periodo}`}
             data-card
-            className="flex snap-start shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
+            className="flex snap-start shrink-0 w-[85%] md:w-[45%] lg:w-[30%]"
           >
             <ExperienciaCard
               empresa={exp.empresa}
@@ -74,6 +90,23 @@ function ExperienciaCarousel({ itens }) {
         >
           <ChevronRight size={24} aria-hidden="true" />
         </button>
+      </div>
+
+      <div className="flex justify-center items-center gap-2 mt-4">
+        {itens.map((exp, indice) => (
+          <button
+            key={`${exp.empresa}-${exp.periodo}`}
+            type="button"
+            onClick={() => irPara(indice)}
+            aria-label={`Ir para experiência ${indice + 1} de ${itens.length}`}
+            aria-current={indice === indiceAtivo}
+            className={`h-2.5 rounded-full transition-all ${
+              indice === indiceAtivo
+                ? "w-6 bg-blue-600 dark:bg-blue-400"
+                : "w-2.5 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500"
+            }`}
+          />
+        ))}
       </div>
     </div>
   );
