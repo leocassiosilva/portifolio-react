@@ -24,7 +24,7 @@ function ScrollToTop() {
           className="fixed bottom-6 right-6 z-50 bg-gray-800 dark:bg-gray-200 text-white dark:text-gray-800 p-3 rounded-full shadow-lg hover:bg-gray-700 dark:hover:bg-gray-300 transition-colors"
           aria-label="Voltar ao topo"
         >
-          <ArrowUp size={20} />
+          <ArrowUp size={20} aria-hidden="true" />
         </motion.button>
       )}
     </AnimatePresence>

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import minhaFoto from "../../assets/img/Programming-rafiki.png";
+import ilustracao from "../../assets/img/Programming-rafiki.png";
 import curriculoPDF from "../../assets/curriculo/francisco_leocassio.pdf";
 import { Github, Linkedin, Mail, Send } from "lucide-react";
 import { DiJava } from "react-icons/di";
@@ -13,6 +13,7 @@ import ArtigoCard from "../layout/ArtigoCard";
 import SectionDivider from "../layout/SectionDivider";
 import ExperienciaCarousel from "../layout/ExperienciaCarousel";
 import ProjetoCard from "../layout/ProjetoCard";
+import { irParaSecao } from "../../utils/rolagem";
 
 const tecnologias = [
   { name: "Python", icon: <SiPython /> },
@@ -36,9 +37,9 @@ const tecnologias = [
 const projetos = [
   {
     titulo: "Portfólio Pessoal",
-    descricao: "Meu portfólio profissional desenvolvido com React.js e Tailwind CSS, com dark mode, animações e SEO otimizado.",
+    descricao: "Este site. Feito com React e Tailwind CSS, com tema escuro e animações com Framer Motion.",
     tecnologias: ["React", "Tailwind CSS", "Framer Motion"],
-    demo: "https://leocassio-silva.vercel.app/",
+    repositorio: "https://github.com/leocassiosilva/portifolio-react",
   },
   {
     titulo: "LicitApi",
@@ -64,6 +65,7 @@ const projetos = [
     titulo: "Bewell",
     descricao: "Protótipo mobile para auxiliar pessoas em crises de ansiedade com técnicas de relaxamento.",
     tecnologias: ["React Native", "Node.js"],
+    repositorio: "https://github.com/leocassiosilva/BeWell",
   },
   {
     titulo: "Mineração de Texto",
@@ -72,7 +74,7 @@ const projetos = [
   },
   {
     titulo: "Web Scraping Automação",
-    descricao: "Soluções de automação e web scraping para coleta e processamento de dados de diversas fontes.",
+    descricao: "Scripts com Selenium para coletar dados de sites e automatizar tarefas repetitivas no navegador.",
     tecnologias: ["Python", "Selenium", "Django"],
   },
 ];
@@ -111,7 +113,7 @@ const experiencias = [
     ],
   },
   {
-    empresa: "NADIC – Núcleo de Análise de Dados e Inteligência Computacional",
+    empresa: "NADIC (Núcleo de Análise de Dados e Inteligência Computacional)",
     cargo: "Bolsista Desenvolvedor de Software (Full Stack)",
     periodo: "Nov 2020 – Mai 2022",
     atividades: [
@@ -124,12 +126,12 @@ const experiencias = [
 
 function Home() {
   useEffect(() => {
-    document.title = "Home | Meu Portfólio";
+    const secao = window.location.hash.slice(1);
+    if (secao) document.getElementById(secao)?.scrollIntoView();
   }, []);
 
   return (
     <div className="w-full">
-      {/* SEÇÃO 1 — APRESENTAÇÃO */}
       <section
         id="inicio"
         className="flex flex-col md:flex-row items-center justify-center gap-16 px-10 py-8 min-h-[80vh]"
@@ -152,9 +154,9 @@ function Home() {
             </h2>
 
             <p className="text-lg max-w-xl mb-6 text-gray-700 dark:text-gray-300">
-              Especializado em <strong>Python, Django REST Framework e FastAPI</strong>,
-              criando APIs robustas, soluções de automação com Selenium e
-              testes automatizados que garantem qualidade.
+              Desenvolvo APIs com <strong>Python, Django REST Framework e
+              FastAPI</strong> e faço automação de testes e de processos web com
+              Selenium.
             </p>
 
             <div className="flex justify-center md:justify-start items-center space-x-4 mb-6">
@@ -182,12 +184,7 @@ function Home() {
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
                 className="border-2 border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 font-bold py-2 px-6 rounded-lg hover:bg-blue-600 hover:text-white dark:hover:bg-blue-400 dark:hover:text-gray-900 transition-colors"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document
-                    .getElementById("contato")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
+                onClick={(evento) => irParaSecao(evento, "contato")}
               >
                 Contato
               </motion.a>
@@ -232,11 +229,11 @@ function Home() {
             transition={{ duration: 0.7 }}
           >
             <img
-              src={minhaFoto}
+              src={ilustracao}
               alt="Ilustração de programador trabalhando no computador"
               width={400}
               height={400}
-              loading="lazy"
+              fetchPriority="high"
               className="transition-transform duration-300 hover:scale-110"
             />
           </motion.div>
@@ -245,7 +242,6 @@ function Home() {
 
       <SectionDivider />
 
-      {/* SEÇÃO 2 — SOBRE MIM */}
       <section
         id="sobre"
         className="flex flex-col justify-center px-10 py-10 max-w-4xl mx-auto"
@@ -259,34 +255,31 @@ function Home() {
           <h2 className="text-3xl font-bold mb-6 text-center">Sobre Mim</h2>
 
           <p className="text-lg mb-4 leading-relaxed">
-            Sou desenvolvedor backend com foco em{" "}
-            <strong>Python, Django REST Framework e FastAPI</strong>,
-            especializado na criação de APIs RESTful, integração de sistemas e
-            backends escaláveis. Também atuo com <strong>QA e automação de
-            testes</strong> e com <strong>Selenium</strong> e web scraping,
-            criando soluções eficientes e confiáveis.
+            Sou desenvolvedor backend e trabalho principalmente com{" "}
+            <strong>Python, Django REST Framework e FastAPI</strong>. No dia a
+            dia desenvolvo APIs REST, integro serviços e escrevo testes
+            automatizados. Também trabalho bastante com{" "}
+            <strong>Selenium</strong> e web scraping, como na LicitApi, que baixa
+            e extrai dados de certidões usadas em licitações.
           </p>
 
           <p className="text-lg mb-4 leading-relaxed">
-            Tenho experiência com <strong>PostgreSQL e MySQL</strong> e, para
-            complementar o trabalho no backend, estou me aprofundando em{" "}
-            <strong>JavaScript, Node.js, React.js e React Native</strong>.
+            Uso <strong>PostgreSQL e MySQL</strong> no trabalho. Fora do backend,
+            venho estudando <strong>JavaScript, Node.js, React e React
+            Native</strong>.
           </p>
 
           <p className="text-lg leading-relaxed">
-            Sou graduado em <strong>Análise e Desenvolvimento de Sistemas</strong>{" "}
-            (IFRN), licenciado em <strong>Computação</strong> (UFERSA) e
+            Sou formado em <strong>Análise e Desenvolvimento de Sistemas</strong>{" "}
+            pelo IFRN, licenciado em <strong>Computação</strong> pela UFERSA e
             pós-graduado em Docência para a Educação Profissional e Tecnológica.
-            Falo <strong>português (nativo)</strong> e <strong>inglês (básico)</strong>.
-            Gosto de desenvolver soluções completas — da lógica ao código final —
-            buscando clareza, qualidade e impacto real.
+            Falo português (nativo) e inglês (básico).
           </p>
         </motion.div>
       </section>
 
       <SectionDivider />
 
-      {/* TECNOLOGIAS */}
       <section
         id="tecnologias"
         className="flex flex-col justify-center px-10 py-10 max-w-4xl mx-auto"
@@ -316,7 +309,6 @@ function Home() {
 
       <SectionDivider />
 
-      {/* PROJETOS */}
       <section id="projetos" className="max-w-6xl mx-auto px-4 py-16">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -326,7 +318,7 @@ function Home() {
         >
           <h2 className="text-3xl font-bold mb-3 text-center">Projetos</h2>
           <p className="text-center text-gray-600 dark:text-gray-400 mb-8">
-            Alguns dos projetos que desenvolvi ao longo da minha carreira
+            Projetos pessoais, acadêmicos e de trabalho
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projetos.map((projeto) => (
@@ -336,6 +328,7 @@ function Home() {
                 descricao={projeto.descricao}
                 tecnologias={projeto.tecnologias}
                 demo={projeto.demo}
+                repositorio={projeto.repositorio}
               />
             ))}
           </div>
@@ -344,7 +337,6 @@ function Home() {
 
       <SectionDivider />
 
-      {/* PRODUÇÃO ACADÊMICA */}
       <section id="artigos" className="max-w-6xl mx-auto px-4 py-16">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -356,43 +348,43 @@ function Home() {
             Produção Acadêmica
           </h2>
           <p className="text-center text-gray-600 dark:text-gray-400 mb-8">
-            Artigos publicados em eventos e periódicos científicos
+            Artigos publicados em eventos científicos
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <ArtigoCard
-              titulo='A MÁQUINA E AS RELAÇÕES LÍQUIDAS EM "HER"'
-              evento="EXPOSIÇÃO CIENTÍFICA, TECNOLÓGICA E CULTURAL (EXPOTEC) - 2018"
+              titulo='A máquina e as relações líquidas em "Her"'
+              evento="Exposição Científica, Tecnológica e Cultural (EXPOTEC 2018)"
               link="https://memoria.ifrn.edu.br/bitstream/handle/1044/1808/ANAIS%20-%20Expotec%20Pau%20dos%20ferros%202018%20-%20baixares%20%281%29.pdf?sequence=1&isAllowed=y"
             />
 
             <ArtigoCard
-              titulo="Análise das dificuldades na aprendizagem de programação no curso de análise e desenvolvimento de sistemas do IFRN/Pau dos Ferros"
+              titulo="Análise das dificuldades na aprendizagem de programação no curso de Análise e Desenvolvimento de Sistemas do IFRN/Pau dos Ferros"
               evento="Anais do XIV Encontro Unificado de Computação do Piauí e XI Simpósio de Sistemas de Informação do Piauí (ENUCOMPI 2021)"
               link="https://doi.org/10.5753/enucompi.2021.17752"
             />
 
             <ArtigoCard
               titulo="Bewell: Protótipo mobile para auxiliar pessoas em crises de ansiedade"
-              evento="Anais do VI Encontro de Computação do Oeste Potiguar (ECOP 2022)"
+              evento="Anais do V Encontro de Computação do Oeste Potiguar (ECOP 2022)"
               link="https://periodicos.ufersa.edu.br/index.php/ecop/article/view/11829/11170"
             />
 
             <ArtigoCard
               titulo="Ampliando as Oportunidades por Meio do Desenvolvimento de Competências Técnicas Com Programação Aplicada: Um relato de Experiência"
-              evento="Anais do VI Encontro de Computação do Oeste Potiguar (ECOP 2022)"
+              evento="Anais do V Encontro de Computação do Oeste Potiguar (ECOP 2022)"
               link="https://periodicos.ufersa.edu.br/index.php/ecop/article/view/11824/11164"
             />
 
             <ArtigoCard
               titulo="Mineração de Texto para extrair informações de certidões federais e estaduais solicitadas em processos licitatórios"
-              evento="Anais do VI Encontro de Computação do Oeste Potiguar (ECOP 2022)"
+              evento="Anais do V Encontro de Computação do Oeste Potiguar (ECOP 2022)"
               link="https://periodicos.ufersa.edu.br/index.php/ecop/article/view/11845/11163"
             />
 
             <ArtigoCard
-              titulo="MONEMOTION: UMA PROPOSTA DE UMA PLATAFORMA WEB PARA O MONITORAMENTO DE EMOÇÕES"
+              titulo="MonEmotion: uma proposta de plataforma web para o monitoramento de emoções"
               evento="Anais do VI Encontro de Computação do Oeste Potiguar (ECOP 2023)"
-              link="https://revistacaatinga.com.br/index.php/ecop/article/view/12218/11390"
+              link="https://periodicos.ufersa.edu.br/index.php/ecop/article/view/12218/11390"
             />
 
             <ArtigoCard
@@ -406,7 +398,6 @@ function Home() {
 
       <SectionDivider />
 
-      {/* EXPERIÊNCIA PROFISSIONAL */}
       <section id="experiencia" className="max-w-6xl mx-auto px-4 py-16">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -423,7 +414,6 @@ function Home() {
 
       <SectionDivider />
 
-      {/* CONTATO */}
       <section id="contato" className="max-w-4xl mx-auto px-4 py-16">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -433,7 +423,7 @@ function Home() {
         >
           <h2 className="text-3xl font-bold text-center mb-3">Contato</h2>
           <p className="text-center text-gray-600 dark:text-gray-400 mb-10">
-            Quer trocar uma ideia ou trabalhar juntos? Entre em contato!
+            Estou aberto a vagas CLT e a trabalhos freelance. O jeito mais rápido de falar comigo é por e-mail.
           </p>
 
           <div className="grid md:grid-cols-3 gap-6 mb-10">
@@ -442,7 +432,7 @@ function Home() {
               whileHover={{ scale: 1.05, y: -4 }}
               className="flex flex-col items-center gap-3 bg-white dark:bg-card-dark p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow"
             >
-              <Mail size={32} className="text-red-500" />
+              <Mail size={32} className="text-red-500" aria-hidden="true" />
               <span className="font-semibold">E-mail</span>
               <span className="text-sm text-gray-600 dark:text-gray-400">
                 leocassiosilva1234@gmail.com
@@ -456,7 +446,7 @@ function Home() {
               whileHover={{ scale: 1.05, y: -4 }}
               className="flex flex-col items-center gap-3 bg-white dark:bg-card-dark p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow"
             >
-              <Linkedin size={32} className="text-blue-600" />
+              <Linkedin size={32} className="text-blue-600" aria-hidden="true" />
               <span className="font-semibold">LinkedIn</span>
               <span className="text-sm text-gray-600 dark:text-gray-400">
                 /in/leocassio-silva
@@ -470,7 +460,7 @@ function Home() {
               whileHover={{ scale: 1.05, y: -4 }}
               className="flex flex-col items-center gap-3 bg-white dark:bg-card-dark p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow"
             >
-              <Github size={32} />
+              <Github size={32} aria-hidden="true" />
               <span className="font-semibold">GitHub</span>
               <span className="text-sm text-gray-600 dark:text-gray-400">
                 /leocassiosilva
@@ -485,7 +475,7 @@ function Home() {
               whileTap={{ scale: 0.95 }}
               className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-colors text-lg"
             >
-              <Send size={20} />
+              <Send size={20} aria-hidden="true" />
               Enviar E-mail
             </motion.a>
           </div>

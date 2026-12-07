@@ -1,82 +1,69 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import ThemeToggle from "./../ThemeToggle";
+import ThemeToggle from "../ThemeToggle";
+import { irParaSecao } from "../../utils/rolagem";
 
-const navItems = [
-  { label: "Início", target: "inicio" },
-  { label: "Sobre", target: "sobre" },
-  { label: "Tecnologias", target: "tecnologias" },
-  { label: "Projetos", target: "projetos" },
-  { label: "Artigos", target: "artigos" },
-  { label: "Experiência", target: "experiencia" },
-  { label: "Contato", target: "contato" },
+const itensMenu = [
+  { rotulo: "Início", secao: "inicio" },
+  { rotulo: "Sobre", secao: "sobre" },
+  { rotulo: "Tecnologias", secao: "tecnologias" },
+  { rotulo: "Projetos", secao: "projetos" },
+  { rotulo: "Artigos", secao: "artigos" },
+  { rotulo: "Experiência", secao: "experiencia" },
+  { rotulo: "Contato", secao: "contato" },
 ];
 
-function scrollToSection(id, navigate) {
-  const el = document.getElementById(id);
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth" });
-  } else {
-    navigate("/#" + id);
-  }
-}
-
-function NavLinks({ onItemClick, navigate }) {
-  return navItems.map(({ label, target }) => (
-    <button
-      key={target}
-      onClick={() => {
-        scrollToSection(target, navigate);
-        onItemClick?.();
+function LinksMenu({ aoClicar }) {
+  return itensMenu.map(({ rotulo, secao }) => (
+    <a
+      key={secao}
+      href={`/#${secao}`}
+      onClick={(evento) => {
+        irParaSecao(evento, secao);
+        aoClicar?.();
       }}
-      className="hover:text-gray-200 transition-colors"
+      className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
     >
-      {label}
-    </button>
+      {rotulo}
+    </a>
   ));
 }
 
 function Navbar() {
-  const [open, setOpen] = useState(false);
-  const navigate = useNavigate();
+  const [aberto, setAberto] = useState(false);
 
   return (
     <nav
       className="fixed top-0 left-0 w-full z-50 bg-white dark:bg-primary text-black dark:text-white shadow-md"
-      role="navigation"
       aria-label="Navegação principal"
     >
       <div className="max-w-6xl mx-auto px-4">
         <div className="flex justify-between items-center h-16">
-
-          {/* Logo */}
           <Link to="/" className="text-2xl font-bold">
             Leocassio
           </Link>
 
-          {/* Menu Desktop */}
           <div className="hidden md:flex gap-6 text-lg items-center">
-            <NavLinks navigate={navigate} />
+            <LinksMenu />
             <ThemeToggle />
           </div>
 
-          {/* Botão Mobile */}
           <button
+            type="button"
             className="md:hidden"
-            onClick={() => setOpen(!open)}
-            aria-label={open ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={open}
+            onClick={() => setAberto(!aberto)}
+            aria-label={aberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={aberto}
           >
-            {open ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
+            {aberto ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Menu Mobile */}
-      {open && (
+      {aberto && (
         <div className="md:hidden bg-secondary dark:bg-secondary-dark text-black dark:text-white px-4 pb-4 flex flex-col items-center gap-4 text-lg">
-          <NavLinks onItemClick={() => setOpen(false)} navigate={navigate} />
+          <LinksMenu aoClicar={() => setAberto(false)} />
           <ThemeToggle />
         </div>
       )}

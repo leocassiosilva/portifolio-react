@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 function ArtigoCard({ titulo, evento, link }) {
   return (
     <motion.div
-      whileHover={{ scale: 1.05 }}
+      whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 300 }}
       className="bg-white dark:bg-card-dark shadow-md p-5 rounded-lg hover:shadow-xl flex flex-col"
     >

@@ -6,7 +6,7 @@ const schema = {
   "name": "Francisco Leocassio da Silva",
   "url": "https://leocassio-silva.vercel.app/",
   "jobTitle": "Desenvolvedor Backend",
-  "description": "Desenvolvedor Backend com foco em Python, Django REST Framework e FastAPI, além de QA e automação de testes. Disponível para oportunidades CLT e freelance.",
+  "description": "Desenvolvedor backend (Python, Django REST Framework e FastAPI), com experiência em QA e automação de testes.",
   "sameAs": [
     "https://www.linkedin.com/in/leocassio-silva/",
     "https://github.com/leocassiosilva"

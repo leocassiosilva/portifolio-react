@@ -1,10 +1,13 @@
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Github } from "lucide-react";
 
-function ProjetoCard({ titulo, descricao, tecnologias, demo }) {
+const estiloLink =
+  "flex items-center gap-1 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors";
+
+function ProjetoCard({ titulo, descricao, tecnologias, demo, repositorio }) {
   return (
     <motion.div
-      whileHover={{ scale: 1.03 }}
+      whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 300 }}
       className="bg-white dark:bg-card-dark shadow-md rounded-lg overflow-hidden hover:shadow-xl flex flex-col"
     >
@@ -15,28 +18,42 @@ function ProjetoCard({ titulo, descricao, tecnologias, demo }) {
         </p>
 
         <div className="flex flex-wrap gap-2 mb-4">
-          {tecnologias.map((tech) => (
+          {tecnologias.map((tecnologia) => (
             <span
-              key={tech}
+              key={tecnologia}
               className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded-full"
             >
-              {tech}
+              {tecnologia}
             </span>
           ))}
         </div>
 
-        {demo && (
-          <div className="flex gap-3 mt-auto">
-            <a
-              href={demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
-              aria-label={`Demo de ${titulo}`}
-            >
-              <ExternalLink size={18} />
-              Demo
-            </a>
+        {(demo || repositorio) && (
+          <div className="flex gap-4 mt-auto">
+            {repositorio && (
+              <a
+                href={repositorio}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={estiloLink}
+                aria-label={`Código de ${titulo} no GitHub`}
+              >
+                <Github size={18} aria-hidden="true" />
+                Código
+              </a>
+            )}
+            {demo && (
+              <a
+                href={demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={estiloLink}
+                aria-label={`Demo de ${titulo}`}
+              >
+                <ExternalLink size={18} aria-hidden="true" />
+                Demo
+              </a>
+            )}
           </div>
         )}
       </div>

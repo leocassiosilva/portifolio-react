@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import ExperienciaCard from "./ExperienciaCard";
 
-const ESPACO_ENTRE_CARDS = 24; // equivale ao gap-6 do Tailwind
+const ESPACO_ENTRE_CARDS = 24; // gap-6
 
 function ExperienciaCarousel({ itens }) {
   const trilhaRef = useRef(null);
